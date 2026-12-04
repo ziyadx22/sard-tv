@@ -13,10 +13,19 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    - name: Setup Theos
-      uses: beerpiss/theos-action@v1
+    - name: Install Theos and Toolchain
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y fakeroot git perl clang llvm lld unzip curl
+        git clone --recursive https://github.com ~/theos
+        curl -LO https://github.com
+        unzip master.zip
+        mv sdks-master/*.sdk ~/theos/sdks/
+        rm -rf master.zip sdks-master
 
     - name: Build Package
+      env:
+        THEOS: /home/runner/theos
       run: make package FINALPACKAGE=1
 
     - name: Upload Artifacts
