@@ -7,14 +7,15 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
+    timeout-minutes: 30
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
 
     - name: Install Theos
-      run: bash -c "$(curl -fsSL https://githubusercontent.com)"
+      run: bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
 
     - name: Build Package
       env:
