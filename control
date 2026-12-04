@@ -1,0 +1,9 @@
+Package: com.sard.tweak
+Name: SardTweak
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Custom Tweak
+Maintainer: Sard
+Author: Sard
+Section: Tweaks
+Depends: mobilesubstrate
